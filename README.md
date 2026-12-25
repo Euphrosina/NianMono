@@ -210,8 +210,40 @@ Six preview images are included in [`specimens/`](specimens). They are the image
 | `specimen-magazine-16x9.png` | 16:9 editorial spread on kraft paper with a Claude-style coral accent |
 | `specimen-weight-compare.png` | Mixed-script weight comparison with a character-grid check |
 
-<img src="specimens/specimen-light.png" width="420" alt="NianMono conventional specimen on a light background">
-<img src="specimens/specimen-dark.png" width="420" alt="NianMono conventional specimen on a dark background">
+### Gallery / 全部预览图
+
+<table>
+  <tr>
+    <td valign="top">
+      <img src="specimens/specimen-light.png" width="420" alt="NianMono conventional specimen on a light background"><br>
+      <sub>01 / Light specimen · 浅底常规样张</sub>
+    </td>
+    <td valign="top">
+      <img src="specimens/specimen-dark.png" width="420" alt="NianMono conventional specimen on a dark background"><br>
+      <sub>02 / Dark specimen · 深底反白样张</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="specimens/specimen-code-ligatures.png" width="420" alt="Dark technical specimen documenting all 21 calt substitutions"><br>
+      <sub>03 / calt ligatures · 21 组连字实测</sub>
+    </td>
+    <td valign="top">
+      <img src="specimens/specimen-vscode-3weights.png" width="420" alt="VSCode Dark+ editor comparison of the three weights"><br>
+      <sub>04 / VSCode Dark+ · 三字重编辑器对比</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="specimens/specimen-magazine-16x9.png" width="420" alt="16:9 editorial spread on kraft paper with a coral accent"><br>
+      <sub>05 / 16:9 magazine · 牛皮纸杂志跨页</sub>
+    </td>
+    <td valign="top">
+      <img src="specimens/specimen-weight-compare.png" width="420" alt="Mixed-script weight comparison with a character-grid check"><br>
+      <sub>06 / Weight compare · 中英混排字重对照</sub>
+    </td>
+  </tr>
+</table>
 
 > [!IMPORTANT]
 > `specimen-weight-compare.png` contains a caption referring to a different typeface ("Shao Mono"). That caption is third-party text inside the image, not a technical statement about NianMono. The authoritative parameters are in [`data/nianmono.json`](data/nianmono.json) and [`docs/TECHNICAL.md`](docs/TECHNICAL.md). All three NianMono files contain independent outlines.

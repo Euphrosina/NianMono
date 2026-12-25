@@ -210,8 +210,40 @@ NianMono 不是可变字体。三个文件均已检查 `fvar`、`gvar`、`HVAR`�
 | `specimen-magazine-16x9.png` | 16:9 牛皮纸杂志跨页，Claude 风格珊瑚橙配色 |
 | `specimen-weight-compare.png` | 中英混排字重对照与字符格线验证 |
 
-<img src="specimens/specimen-light.png" width="420" alt="浅色背景下的 NianMono 常规字体样张">
-<img src="specimens/specimen-dark.png" width="420" alt="深色背景下的 NianMono 常规字体样张">
+### 全部预览图
+
+<table>
+  <tr>
+    <td valign="top">
+      <img src="specimens/specimen-light.png" width="420" alt="浅色背景下的 NianMono 常规字体样张"><br>
+      <sub>01 / 浅底常规样张</sub>
+    </td>
+    <td valign="top">
+      <img src="specimens/specimen-dark.png" width="420" alt="深色背景下的 NianMono 常规字体样张"><br>
+      <sub>02 / 深底反白样张</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="specimens/specimen-code-ligatures.png" width="420" alt="深色技术风样张，记录 21 组 calt 连字"><br>
+      <sub>03 / 21 组连字实测</sub>
+    </td>
+    <td valign="top">
+      <img src="specimens/specimen-vscode-3weights.png" width="420" alt="VSCode Dark+ 风格三字重编辑器对比"><br>
+      <sub>04 / VSCode Dark+ 三字重对比</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="specimens/specimen-magazine-16x9.png" width="420" alt="16:9 牛皮纸杂志跨页，珊瑚橙配色"><br>
+      <sub>05 / 16:9 杂志跨页</sub>
+    </td>
+    <td valign="top">
+      <img src="specimens/specimen-weight-compare.png" width="420" alt="中英混排字重对照与字符格线验证"><br>
+      <sub>06 / 字重对照与格线验证</sub>
+    </td>
+  </tr>
+</table>
 
 > [!IMPORTANT]
 > `specimen-weight-compare.png` 内含提及另一款字体（Shao Mono）的说明文字。该图注是图片中的第三方文字，不构成对 NianMono 的技术陈述。权威参数以 [`data/nianmono.json`](data/nianmono.json) 与 [`docs/TECHNICAL.zh-CN.md`](docs/TECHNICAL.zh-CN.md) 为准：NianMono 三个文件均为独立轮廓。
