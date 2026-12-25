@@ -80,6 +80,6 @@ Top 20 blocks by covered codepoints:
 
 Blocks with zero coverage: Hebrew, Arabic, Hangul Syllables, Yi Syllables, Thaana, Devanagari, Cyrillic Supplement, and Kana Extended-A. See [`GLYPHS.md`](GLYPHS.md) for the full block table.
 
-## Note on third-party text in specimens
+## Grid verification
 
-`specimens/specimen-weight-compare.png` contains a caption referring to a different typeface ("Shao Mono") and to outlines being reused between weights. That caption is not a technical statement about NianMono. The three NianMono files contain independent outlines, as shown by their differing `glyf` data and the flags above.
+`specimens/specimen-weight-compare.png` includes a character-grid check: three identical strings are set in Regular 400, Medium 500, and Bold 700 with one vertical rule per half-width cell (0.6 em at 12 px). Because the font has only 600 and 1200 unit advances and `calt` substitutions keep the same advance, all three lines start and end on the same cell boundaries. Each weight is labelled with its file name, `usWeightClass`, PostScript name, `macStyle`, and `fsSelection`.

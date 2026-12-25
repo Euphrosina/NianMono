@@ -199,7 +199,7 @@ NianMono 不是可变字体。三个文件均已检查 `fvar`、`gvar`、`HVAR`�
 
 ## 字体样张
 
-[`specimens/`](specimens) 收录六张预览图，均为作者为本次发布提供并原样保存的图片。
+[`specimens/`](specimens) 收录六张预览图。其中五张为作者提供并原样保存；`specimen-weight-compare.png` 是沿用牛皮纸 Claude 配色重制的版本，参数面板更全面，含逐字重元数据与字符格线验证。
 
 | 文件 | 说明 |
 | --- | --- |
@@ -208,7 +208,7 @@ NianMono 不是可变字体。三个文件均已检查 `fvar`、`gvar`、`HVAR`�
 | `specimen-code-ligatures.png` | 深色技术风样张，逐条记录 21 组 `calt` 替换 |
 | `specimen-vscode-3weights.png` | VSCode Dark+ 风格编辑器三字重对比，含语法高亮 |
 | `specimen-magazine-16x9.png` | 16:9 牛皮纸杂志跨页，Claude 风格珊瑚橙配色 |
-| `specimen-weight-compare.png` | 中英混排字重对照与字符格线验证 |
+| `specimen-weight-compare.png` | 牛皮纸 Claude 配色浅深对照，含逐字重参数、代码样本、灰度递进与格线验证 |
 
 ### 全部预览图
 
@@ -240,13 +240,10 @@ NianMono 不是可变字体。三个文件均已检查 `fvar`、`gvar`、`HVAR`�
     </td>
     <td valign="top">
       <img src="specimens/specimen-weight-compare.png" width="420" alt="中英混排字重对照与字符格线验证"><br>
-      <sub>06 / 字重对照与格线验证</sub>
+      <sub>06 / 参数全景与格线验证</sub>
     </td>
   </tr>
 </table>
-
-> [!IMPORTANT]
-> `specimen-weight-compare.png` 内含提及另一款字体（Shao Mono）的说明文字。该图注是图片中的第三方文字，不构成对 NianMono 的技术陈述。权威参数以 [`data/nianmono.json`](data/nianmono.json) 与 [`docs/TECHNICAL.zh-CN.md`](docs/TECHNICAL.zh-CN.md) 为准：NianMono 三个文件均为独立轮廓。
 
 ## 编辑推荐
 
@@ -311,9 +308,10 @@ python scripts/render_nian_specimen.py
 python scripts/render_vscode.py --cols 3
 python scripts/render_magazine.py
 python scripts/render_pick.py
+python scripts/render_weight_compare_kraft.py
 ```
 
-`scripts/render_nian_specimen.py` 输出常规浅色与深色样张，以及字重对照与连字样张。字体缺失的字符会被跳过并在标准错误中告警，因此样张只列出字体真正覆盖的字。`specimens/` 中的六张图是作者为本次发布提供的预览图，脚本可用于从二进制复现同一套视觉语言。
+`scripts/render_nian_specimen.py` 输出常规浅色与深色样张，以及字重对照与连字样张。字体缺失的字符会被跳过并在标准错误中告警，因此样张只列出字体真正覆盖的字。`scripts/render_weight_compare_kraft.py` 生成参数全景对比图。`specimens/` 中五张为作者提供的预览图，第六张为上文所述重制版；脚本可用于从二进制复现同一套视觉语言。
 
 ## 参与贡献
 

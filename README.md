@@ -199,7 +199,7 @@ NianMono is not a variable font. All three files were checked for `fvar`, `gvar`
 
 ## Specimens
 
-Six preview images are included in [`specimens/`](specimens). They are the images supplied by the author for this release and are stored unmodified.
+Six preview images are included in [`specimens/`](specimens). Five are the author-supplied images stored unmodified; `specimen-weight-compare.png` is a remake in the same kraft-paper Claude palette with a fuller parameter panel, per-weight metadata, and a character-grid check.
 
 | File | Description |
 | --- | --- |
@@ -208,7 +208,7 @@ Six preview images are included in [`specimens/`](specimens). They are the image
 | `specimen-code-ligatures.png` | Dark technical specimen documenting all 21 `calt` substitutions |
 | `specimen-vscode-3weights.png` | VSCode Dark+ style editor comparison of the three weights with syntax highlighting |
 | `specimen-magazine-16x9.png` | 16:9 editorial spread on kraft paper with a Claude-style coral accent |
-| `specimen-weight-compare.png` | Mixed-script weight comparison with a character-grid check |
+| `specimen-weight-compare.png` | Kraft-paper Claude-style light/dark comparison with a full parameter panel, per-weight metadata, and a character-grid check |
 
 ### Gallery / 全部预览图
 
@@ -240,13 +240,10 @@ Six preview images are included in [`specimens/`](specimens). They are the image
     </td>
     <td valign="top">
       <img src="specimens/specimen-weight-compare.png" width="420" alt="Mixed-script weight comparison with a character-grid check"><br>
-      <sub>06 / Weight compare · 中英混排字重对照</sub>
+      <sub>06 / Parameter panel · 浅深对照与参数全景</sub>
     </td>
   </tr>
 </table>
-
-> [!IMPORTANT]
-> `specimen-weight-compare.png` contains a caption referring to a different typeface ("Shao Mono"). That caption is third-party text inside the image, not a technical statement about NianMono. The authoritative parameters are in [`data/nianmono.json`](data/nianmono.json) and [`docs/TECHNICAL.md`](docs/TECHNICAL.md). All three NianMono files contain independent outlines.
 
 ## Editor's pick
 
@@ -311,9 +308,10 @@ python scripts/render_nian_specimen.py
 python scripts/render_vscode.py --cols 3
 python scripts/render_magazine.py
 python scripts/render_pick.py
+python scripts/render_weight_compare_kraft.py
 ```
 
-`scripts/render_nian_specimen.py` writes the conventional light and dark specimens plus the weight and code specimens. Characters missing from `cmap` are skipped and reported to standard error, so a specimen only ever lists glyphs the font actually covers. The six images in `specimens/` are the author-supplied previews for this release; the scripts let you regenerate the same visual language from the binaries.
+`scripts/render_nian_specimen.py` writes the conventional light and dark specimens plus the weight and code specimens. Characters missing from `cmap` are skipped and reported to standard error, so a specimen only ever lists glyphs the font actually covers. `scripts/render_weight_compare_kraft.py` produces the parameter-panel comparison. Five images in `specimens/` are the author-supplied previews; the sixth is the remake described above, and the scripts let you regenerate the same visual language from the binaries.
 
 ## Contributing
 

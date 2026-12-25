@@ -80,6 +80,6 @@
 
 零覆盖区块：希伯来文、阿拉伯文、韩文谚文音节、彝文音节、Thaana、天城文、西里尔文补充、假名扩展 A。完整区块表见 [`GLYPHS.zh-CN.md`](GLYPHS.zh-CN.md)。
 
-## 关于样张中的第三方文字
+## 格线验证
 
-`specimens/specimen-weight-compare.png` 内含提及另一款字体（Shao Mono）及字重间复用轮廓的图注。该图注不构成对 NianMono 的技术陈述。NianMono 三个文件均为独立轮廓，可由各异的 `glyf` 数据与上述标志位佐证。
+`specimens/specimen-weight-compare.png` 含字符格线验证：同一段文字分别以 Regular 400、Medium 500、Bold 700 排三行，按半角格（12px 字号下 0.6em）逐格画竖线。由于字体只有 600 与 1200 两种步进，且 `calt` 替换不改变步进，三行的起止落在完全相同的格边界上。每个字重都标了文件名、`usWeightClass`、PostScript 名、`macStyle` 与 `fsSelection`。
