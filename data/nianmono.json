@@ -1,0 +1,536 @@
+{
+  "family": "NianMono",
+  "version": "1.000",
+  "generated": "2026-12-25",
+  "files": [
+    {
+      "file": "NianMono-Regular.ttf",
+      "size_bytes": 14489212,
+      "family": "NianMono",
+      "subfamily": "Regular",
+      "full_name": "NianMono Regular",
+      "version": "Version 1.000",
+      "postscript": "NianMono-Regular",
+      "typographic_family": "NianMono",
+      "typographic_subfamily": "Regular",
+      "usWeightClass": 400,
+      "usWidthClass": 5,
+      "fsType": 0,
+      "fsSelection": 192,
+      "macStyle": 0,
+      "unitsPerEm": 1000,
+      "numGlyphs": 30646,
+      "codepoints": 30912,
+      "hhea": {
+        "ascender": 940,
+        "descender": -260,
+        "lineGap": 0
+      },
+      "advance_widths": [
+        0,
+        600,
+        1200
+      ],
+      "tables": [
+        "GSUB",
+        "GlyphOrder",
+        "OS/2",
+        "cmap",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post",
+        "prep"
+      ],
+      "cmap_subtables": [
+        {
+          "platformID": 0,
+          "platEncID": 3,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 1,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 10,
+          "format": 12
+        }
+      ],
+      "features": [
+        "calt"
+      ],
+      "variable_tables": []
+    },
+    {
+      "file": "NianMono-Medium.ttf",
+      "size_bytes": 14838952,
+      "family": "NianMono",
+      "subfamily": "Medium",
+      "full_name": "NianMono Medium",
+      "version": "Version 1.000",
+      "postscript": "NianMono-Medium",
+      "typographic_family": "NianMono",
+      "typographic_subfamily": "Medium",
+      "usWeightClass": 500,
+      "usWidthClass": 5,
+      "fsType": 0,
+      "fsSelection": 128,
+      "macStyle": 0,
+      "unitsPerEm": 1000,
+      "numGlyphs": 30646,
+      "codepoints": 30912,
+      "hhea": {
+        "ascender": 940,
+        "descender": -260,
+        "lineGap": 0
+      },
+      "advance_widths": [
+        0,
+        600,
+        1200
+      ],
+      "tables": [
+        "GSUB",
+        "GlyphOrder",
+        "OS/2",
+        "cmap",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post",
+        "prep"
+      ],
+      "cmap_subtables": [
+        {
+          "platformID": 0,
+          "platEncID": 3,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 1,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 10,
+          "format": 12
+        }
+      ],
+      "features": [
+        "calt"
+      ],
+      "variable_tables": []
+    },
+    {
+      "file": "NianMono-Bold.ttf",
+      "size_bytes": 14845240,
+      "family": "NianMono",
+      "subfamily": "Bold",
+      "full_name": "NianMono Bold",
+      "version": "Version 1.000",
+      "postscript": "NianMono-Bold",
+      "typographic_family": "NianMono",
+      "typographic_subfamily": "Bold",
+      "usWeightClass": 700,
+      "usWidthClass": 5,
+      "fsType": 0,
+      "fsSelection": 160,
+      "macStyle": 1,
+      "unitsPerEm": 1000,
+      "numGlyphs": 30646,
+      "codepoints": 30912,
+      "hhea": {
+        "ascender": 940,
+        "descender": -260,
+        "lineGap": 0
+      },
+      "advance_widths": [
+        0,
+        600,
+        1200
+      ],
+      "tables": [
+        "GSUB",
+        "GlyphOrder",
+        "OS/2",
+        "cmap",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post",
+        "prep"
+      ],
+      "cmap_subtables": [
+        {
+          "platformID": 0,
+          "platEncID": 3,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 1,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 10,
+          "format": 12
+        }
+      ],
+      "features": [
+        "calt"
+      ],
+      "variable_tables": []
+    }
+  ],
+  "coverage": {
+    "CJK Unified Ideographs": {
+      "range": "U+4E00-U+9FFF",
+      "block_size": 20992,
+      "covered": 20992
+    },
+    "CJK Unified Ideographs Extension A": {
+      "range": "U+3400-U+4DBF",
+      "block_size": 6592,
+      "covered": 6592
+    },
+    "CJK Compatibility": {
+      "range": "U+3300-U+33FF",
+      "block_size": 256,
+      "covered": 255
+    },
+    "Kangxi Radicals": {
+      "range": "U+2F00-U+2FDF",
+      "block_size": 224,
+      "covered": 214
+    },
+    "Enclosed CJK Letters and Months": {
+      "range": "U+3200-U+32FF",
+      "block_size": 256,
+      "covered": 193
+    },
+    "Halfwidth and Fullwidth Forms": {
+      "range": "U+FF00-U+FFEF",
+      "block_size": 240,
+      "covered": 173
+    },
+    "Latin Extended Additional": {
+      "range": "U+1E00-U+1EFF",
+      "block_size": 256,
+      "covered": 170
+    },
+    "Enclosed Alphanumeric Supplement": {
+      "range": "U+1F100-U+1F1FF",
+      "block_size": 256,
+      "covered": 167
+    },
+    "CJK Unified Ideographs Extension C-F": {
+      "range": "U+2A700-U+2EBEF",
+      "block_size": 17648,
+      "covered": 162
+    },
+    "Enclosed Alphanumerics": {
+      "range": "U+2460-U+24FF",
+      "block_size": 160,
+      "covered": 160
+    },
+    "Box Drawing": {
+      "range": "U+2500-U+257F",
+      "block_size": 128,
+      "covered": 128
+    },
+    "Latin Extended-A": {
+      "range": "U+0100-U+017F",
+      "block_size": 128,
+      "covered": 127
+    },
+    "CJK Radicals Supplement": {
+      "range": "U+2E80-U+2EFF",
+      "block_size": 128,
+      "covered": 115
+    },
+    "Basic Latin": {
+      "range": "U+0000-U+007F",
+      "block_size": 128,
+      "covered": 96
+    },
+    "Latin-1 Supplement": {
+      "range": "U+0080-U+00FF",
+      "block_size": 128,
+      "covered": 96
+    },
+    "Katakana": {
+      "range": "U+30A0-U+30FF",
+      "block_size": 96,
+      "covered": 96
+    },
+    "Hiragana": {
+      "range": "U+3040-U+309F",
+      "block_size": 96,
+      "covered": 93
+    },
+    "Latin Extended-B": {
+      "range": "U+0180-U+024F",
+      "block_size": 208,
+      "covered": 80
+    },
+    "Mathematical Operators": {
+      "range": "U+2200-U+22FF",
+      "block_size": 256,
+      "covered": 75
+    },
+    "Cyrillic": {
+      "range": "U+0400-U+04FF",
+      "block_size": 256,
+      "covered": 66
+    },
+    "CJK Symbols and Punctuation": {
+      "range": "U+3000-U+303F",
+      "block_size": 64,
+      "covered": 60
+    },
+    "Enclosed Ideographic Supplement": {
+      "range": "U+1F200-U+1F2FF",
+      "block_size": 256,
+      "covered": 58
+    },
+    "CJK Unified Ideographs Extension B": {
+      "range": "U+20000-U+2A6DF",
+      "block_size": 42720,
+      "covered": 51
+    },
+    "Miscellaneous Symbols": {
+      "range": "U+2600-U+26FF",
+      "block_size": 256,
+      "covered": 50
+    },
+    "Greek and Coptic": {
+      "range": "U+0370-U+03FF",
+      "block_size": 144,
+      "covered": 49
+    },
+    "Bopomofo": {
+      "range": "U+3100-U+312F",
+      "block_size": 48,
+      "covered": 43
+    },
+    "General Punctuation": {
+      "range": "U+2000-U+206F",
+      "block_size": 112,
+      "covered": 41
+    },
+    "Geometric Shapes": {
+      "range": "U+25A0-U+25FF",
+      "block_size": 96,
+      "covered": 39
+    },
+    "CJK Strokes": {
+      "range": "U+31C0-U+31EF",
+      "block_size": 48,
+      "covered": 39
+    },
+    "Dingbats": {
+      "range": "U+2700-U+27BF",
+      "block_size": 192,
+      "covered": 38
+    },
+    "Block Elements": {
+      "range": "U+2580-U+259F",
+      "block_size": 32,
+      "covered": 32
+    },
+    "CJK Compatibility Forms": {
+      "range": "U+FE30-U+FE4F",
+      "block_size": 32,
+      "covered": 32
+    },
+    "Number Forms": {
+      "range": "U+2150-U+218F",
+      "block_size": 64,
+      "covered": 30
+    },
+    "Bopomofo Extended": {
+      "range": "U+31A0-U+31BF",
+      "block_size": 32,
+      "covered": 28
+    },
+    "Miscellaneous Technical": {
+      "range": "U+2300-U+23FF",
+      "block_size": 256,
+      "covered": 27
+    },
+    "Small Form Variants": {
+      "range": "U+FE50-U+FE6F",
+      "block_size": 32,
+      "covered": 26
+    },
+    "Arrows": {
+      "range": "U+2190-U+21FF",
+      "block_size": 112,
+      "covered": 25
+    },
+    "Combining Diacritical Marks": {
+      "range": "U+0300-U+036F",
+      "block_size": 112,
+      "covered": 23
+    },
+    "Superscripts and Subscripts": {
+      "range": "U+2070-U+209F",
+      "block_size": 48,
+      "covered": 22
+    },
+    "Spacing Modifier Letters": {
+      "range": "U+02B0-U+02FF",
+      "block_size": 80,
+      "covered": 19
+    },
+    "Currency Symbols": {
+      "range": "U+20A0-U+20CF",
+      "block_size": 48,
+      "covered": 18
+    },
+    "Letterlike Symbols": {
+      "range": "U+2100-U+214F",
+      "block_size": 80,
+      "covered": 18
+    },
+    "Kanbun": {
+      "range": "U+3190-U+319F",
+      "block_size": 16,
+      "covered": 16
+    },
+    "Katakana Phonetic Extensions": {
+      "range": "U+31F0-U+31FF",
+      "block_size": 16,
+      "covered": 16
+    },
+    "Ideographic Description Characters": {
+      "range": "U+2FF0-U+2FFF",
+      "block_size": 16,
+      "covered": 14
+    },
+    "CJK Compatibility Ideographs": {
+      "range": "U+F900-U+FAFF",
+      "block_size": 512,
+      "covered": 12
+    },
+    "Vertical Forms": {
+      "range": "U+FE10-U+FE1F",
+      "block_size": 16,
+      "covered": 10
+    },
+    "Miscellaneous Symbols and Arrows": {
+      "range": "U+2B00-U+2BFF",
+      "block_size": 256,
+      "covered": 5
+    },
+    "Alphabetic Presentation Forms": {
+      "range": "U+FB00-U+FB4F",
+      "block_size": 80,
+      "covered": 5
+    },
+    "IPA Extensions": {
+      "range": "U+0250-U+02AF",
+      "block_size": 96,
+      "covered": 3
+    },
+    "Miscellaneous Mathematical Symbols-B": {
+      "range": "U+2980-U+29FF",
+      "block_size": 128,
+      "covered": 3
+    },
+    "Combining Diacritical Marks for Symbols": {
+      "range": "U+20D0-U+20FF",
+      "block_size": 48,
+      "covered": 2
+    },
+    "Supplemental Arrows-B": {
+      "range": "U+2900-U+297F",
+      "block_size": 128,
+      "covered": 2
+    },
+    "Supplemental Punctuation": {
+      "range": "U+2E00-U+2E7F",
+      "block_size": 128,
+      "covered": 2
+    },
+    "Kana Extended-B": {
+      "range": "U+1B130-U+1B16F",
+      "block_size": 64,
+      "covered": 2
+    },
+    "Control Pictures": {
+      "range": "U+2400-U+243F",
+      "block_size": 64,
+      "covered": 1
+    },
+    "CJK Compatibility Ideographs Supplement": {
+      "range": "U+2F800-U+2FA1F",
+      "block_size": 544,
+      "covered": 1
+    },
+    "Hebrew": {
+      "range": "U+0590-U+05FF",
+      "block_size": 112,
+      "covered": 0
+    },
+    "Arabic": {
+      "range": "U+0600-U+06FF",
+      "block_size": 256,
+      "covered": 0
+    },
+    "Hangul Syllables": {
+      "range": "U+AC00-U+D7AF",
+      "block_size": 11184,
+      "covered": 0
+    }
+  },
+  "features": [
+    "calt"
+  ],
+  "ligatures": [
+    "bar_greater.liga",
+    "colon_equal.liga",
+    "equal_equal.liga",
+    "equal_equal_equal.liga",
+    "equal_equal_greater.liga",
+    "equal_greater.liga",
+    "exclam_equal.liga",
+    "exclam_equal_equal.liga",
+    "greater_equal.liga",
+    "greater_equal_greater.liga",
+    "hyphen_greater.liga",
+    "hyphen_hyphen_greater.liga",
+    "less_bar.liga",
+    "less_bar_greater.liga",
+    "less_equal.liga",
+    "less_equal_greater.liga",
+    "less_equal_less.liga",
+    "less_greater.liga",
+    "less_hyphen.liga",
+    "less_hyphen_greater.liga",
+    "less_hyphen_hyphen.liga"
+  ],
+  "calt_lookups": 48,
+  "unclassified_codepoints": 0,
+  "cmap_identical_across_files": true
+}
