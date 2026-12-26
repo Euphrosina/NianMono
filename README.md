@@ -20,6 +20,7 @@ NianMono is an open-source monospace typeface built for code, terminal output, t
 - [Overview](#overview)
 - [The family](#the-family)
 - [Design characteristics](#design-characteristics)
+- [Download the release packages](#download-the-release-packages)
 - [Installation](#installation)
 - [Usage](#usage)
 - [Programming ligatures](#programming-ligatures)
@@ -84,9 +85,33 @@ Recommended roles: Regular 400 for long body text and terminal defaults, Medium 
 - **Scripts.** Latin (including Latin Extended Additional), Greek, Cyrillic, Hiragana, Katakana, Bopomofo, CJK Unified Ideographs, CJK Extension A, Kangxi radicals, box drawing, arrows, mathematical operators, and enclosed alphanumerics.
 - **Shaping.** One `GSUB` feature, `calt`, with 48 lookups. Contextual chaining detects operator sequences and substitutes a single ligature glyph; the advance width stays unchanged, so aligning columns survives ligature substitution.
 
+## Download the release packages
+
+The font package is attached to the [v1.000 release](https://github.com/Euphrosina/NianMono/releases/tag/v1.000), not stored in the repository tree. Download it there:
+
+| Package | Direct link | Contents |
+| --- | --- | --- |
+| `NianMono-1.000-fonts.zip` (54 MB) | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-fonts.zip) | Six original TTF files, `LICENSE`, bilingual README, CHANGELOG and CONTRIBUTING files, `INSTALL.md`, `安装说明.txt` |
+| `NianMono-1.000-specimens.zip` (4.8 MB) | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-specimens.zip) | Seven preview images, six render scripts, technical and coverage reports, `data/nianmono.json` |
+| `SHA256SUMS.txt` | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/SHA256SUMS.txt) | Checksums for both archives |
+
+Verify a download on macOS or Linux:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+On Windows (PowerShell):
+
+```powershell
+Get-FileHash NianMono-1.000-fonts.zip -Algorithm SHA256
+```
+
+If you only need the raw fonts without the package, take them from [`fonts/`](fonts).
+
 ## Installation
 
-1. Download `NianMono-1.000-fonts.zip` from the [v1.000 release](https://github.com/Euphrosina/NianMono/releases/tag/v1.000), or take individual files from [`fonts/`](fonts), or clone this repository:
+1. Download `NianMono-1.000-fonts.zip` from the [download table above](#download-the-release-packages), or take individual files from [`fonts/`](fonts), or clone this repository:
 
    ```bash
    git clone https://github.com/Euphrosina/NianMono.git

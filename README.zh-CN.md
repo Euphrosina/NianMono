@@ -20,6 +20,7 @@ NianMono 是一套开源等宽字体，面向代码、终端输出、表格与�
 - [项目简介](#项目简介)
 - [字体家族](#字体家族)
 - [设计特点](#设计特点)
+- [下载发布包](#下载发布包)
 - [安装](#安装)
 - [使用](#使用)
 - [编程连字](#编程连字)
@@ -84,9 +85,33 @@ NianMono 是一套开源等宽字体，面向代码、终端输出、表格与�
 - **文种**：拉丁字母（含 Latin Extended Additional）、希腊文、西里尔文、平假名、片假名、注音符号、CJK 统一汉字、CJK 扩展 A、康熙部首、制表符、箭头、数学运算符与带圈字母数字。
 - **排版整形**：唯一特性 `calt`，共 48 个查找表。上下文链式规则识别运算符序列后替换为单个连字字形，字符步进保持不变，因此启用连字后列位仍然对齐。
 
+## 下载发布包
+
+字体发布包挂在 [v1.000 Release](https://github.com/Euphrosina/NianMono/releases/tag/v1.000) 上，不在仓库文件树里。请到 Release 页下载：
+
+| 发布包 | 直链 | 内容 |
+| --- | --- | --- |
+| `NianMono-1.000-fonts.zip`（54 MB） | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-fonts.zip) | 六个原始 TTF、`LICENSE`、中英 README / CHANGELOG / CONTRIBUTING、`INSTALL.md`、`安装说明.txt` |
+| `NianMono-1.000-specimens.zip`（4.8 MB） | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-specimens.zip) | 七张预览图、六个渲染脚本、技术与覆盖报告、`data/nianmono.json` |
+| `SHA256SUMS.txt` | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/SHA256SUMS.txt) | 两个压缩包的校验和 |
+
+macOS / Linux 校验：
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+Windows（PowerShell）：
+
+```powershell
+Get-FileHash NianMono-1.000-fonts.zip -Algorithm SHA256
+```
+
+只需要原始字体而不需要整包时，可直接从 [`fonts/`](fonts) 取用。
+
 ## 安装
 
-1. 从 [v1.000 Release](https://github.com/Euphrosina/NianMono/releases/tag/v1.000) 下载 `NianMono-1.000-fonts.zip`，或从 [`fonts/`](fonts) 取单个文件，或克隆本仓库：
+1. 从[上方下载表](#下载发布包)下载 `NianMono-1.000-fonts.zip`，或从 [`fonts/`](fonts) 取单个文件，或克隆本仓库：
 
    ```bash
    git clone https://github.com/Euphrosina/NianMono.git
