@@ -92,7 +92,8 @@ NianMono 是一套开源等宽字体，面向代码、终端输出、表格与�
 | 发布包 | 直链 | 内容 |
 | --- | --- | --- |
 | `NianMono-1.000-fonts.zip`（54 MB） | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-fonts.zip) | 六个原始 TTF、`LICENSE`、中英 README / CHANGELOG / CONTRIBUTING、`INSTALL.md`、`安装说明.txt` |
-| `NianMono-1.000-specimens.zip`（4.8 MB） | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-specimens.zip) | 七张预览图、六个渲染脚本、技术与覆盖报告、`data/nianmono.json` |
+| `NianMono-1.000-italics.zip`（29 MB） | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-italics.zip) | 仅三款斜体 TTF，附 `INSTALL.md`、`安装说明.txt`、`docs/ITALICS.md`、`LICENSE` 与斜体样张 |
+| `NianMono-1.000-specimens.zip`（4.8 MB） | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-specimens.zip) | 八张预览图、七个渲染脚本、技术与覆盖报告、`data/nianmono.json` |
 | `SHA256SUMS.txt` | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/SHA256SUMS.txt) | 两个压缩包的校验和 |
 
 macOS / Linux 校验：
@@ -237,7 +238,7 @@ NianMono 不是可变字体。六个文件均已检查 `fvar`、`gvar`、`HVAR`�
 
 ## 字体样张
 
-[`specimens/`](specimens) 收录七张预览图。其中五张为作者提供并原样保存；`specimen-weight-compare.png` 是沿用牛皮纸 Claude 配色重制的参数全景版；`specimen-family6.png` 是 Claude 配色的六款总览图。
+[`specimens/`](specimens) 收录八张预览图。其中五张为作者提供并原样保存；`specimen-weight-compare.png` 是沿用牛皮纸 Claude 配色重制的参数全景版；`specimen-family6.png` 是 Claude 配色的六款总览图，`specimen-italics.png` 是 Claude 配色的三款斜体专用样张。
 
 | 文件 | 说明 |
 | --- | --- |
@@ -246,6 +247,7 @@ NianMono 不是可变字体。六个文件均已检查 `fvar`、`gvar`、`HVAR`�
 | `specimen-code-ligatures.png` | 深色技术风样张，逐条记录 21 组 `calt` 替换 |
 | `specimen-vscode-3weights.png` | VSCode Dark+ 风格编辑器三字重正体对比，含语法高亮 |
 | `specimen-family6.png` | Claude 配色牛皮纸六款总览：浅深对照、逐款参数与斜体格线验证 |
+| `specimen-italics.png` | Claude 配色三款斜体专用样张，附 Regular 400 正体基准格线 |
 | `specimen-magazine-16x9.png` | 16:9 牛皮纸杂志跨页，Claude 风格珊瑚橙配色 |
 | `specimen-weight-compare.png` | 牛皮纸 Claude 配色浅深对照，含逐字重参数、代码样本、灰度递进与格线验证 |
 
@@ -289,6 +291,15 @@ NianMono 不是可变字体。六个文件均已检查 `fvar`、`gvar`、`HVAR`�
     </td>
     <td valign="top">
       <sub>六套独立轮廓，3 字重 × 2 倾斜。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="specimens/specimen-italics.png" width="420" alt="Claude 配色 NianMono 三款斜体专用样张"><br>
+      <sub>08 / 三款斜体与正体基准格线</sub>
+    </td>
+    <td valign="top">
+      <sub>三套真实斜体轮廓，倾角均为 -12 度。</sub>
     </td>
   </tr>
 </table>
@@ -343,7 +354,7 @@ NianMono/
 │   └── wechat-pay.png          收款码
 ├── fonts/                      六个原始 TTF 文件
 ├── scripts/                    样张渲染脚本
-└── specimens/                  七张预览图
+└── specimens/                  八张预览图
 ```
 
 ## 生成样张
@@ -361,9 +372,10 @@ python scripts/render_magazine.py
 python scripts/render_pick.py
 python scripts/render_weight_compare_kraft.py
 python scripts/render_family6.py
+python scripts/render_italics.py
 ```
 
-`scripts/render_nian_specimen.py` 输出常规浅色与深色样张，以及字重对照与连字样张。字体缺失的字符会被跳过并在标准错误中告警，因此样张只列出字体真正覆盖的字。`scripts/render_weight_compare_kraft.py` 生成参数全景对比图；`scripts/render_family6.py` 生成含斜体格线验证的六款总览图。`specimens/` 中五张为作者提供的预览图，第六张为上文所述重制版，第七张为六款总览图；脚本可用于从二进制复现同一套视觉语言。
+`scripts/render_nian_specimen.py` 输出常规浅色与深色样张，以及字重对照与连字样张。字体缺失的字符会被跳过并在标准错误中告警，因此样张只列出字体真正覆盖的字。`scripts/render_weight_compare_kraft.py` 生成参数全景对比图；`scripts/render_family6.py` 生成含斜体格线验证的六款总览图；`scripts/render_italics.py` 生成斜体专用样张。`specimens/` 中五张为作者提供的预览图，第六张为上文所述重制版，第七张为六款总览图，第八张为斜体专用样张；脚本可用于从二进制复现同一套视觉语言。
 
 ## 参与贡献
 

@@ -92,7 +92,8 @@ The font package is attached to the [v1.000 release](https://github.com/Euphrosi
 | Package | Direct link | Contents |
 | --- | --- | --- |
 | `NianMono-1.000-fonts.zip` (54 MB) | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-fonts.zip) | Six original TTF files, `LICENSE`, bilingual README, CHANGELOG and CONTRIBUTING files, `INSTALL.md`, `安装说明.txt` |
-| `NianMono-1.000-specimens.zip` (4.8 MB) | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-specimens.zip) | Seven preview images, six render scripts, technical and coverage reports, `data/nianmono.json` |
+| `NianMono-1.000-italics.zip` (29 MB) | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-italics.zip) | Three italic TTF files only, plus `INSTALL.md`, `安装说明.txt`, `docs/ITALICS.md`, `LICENSE`, and the italic specimen |
+| `NianMono-1.000-specimens.zip` (4.8 MB) | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-specimens.zip) | Eight preview images, seven render scripts, technical and coverage reports, `data/nianmono.json` |
 | `SHA256SUMS.txt` | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/SHA256SUMS.txt) | Checksums for both archives |
 
 Verify a download on macOS or Linux:
@@ -237,7 +238,7 @@ NianMono is not a variable font. All six files were checked for `fvar`, `gvar`, 
 
 ## Specimens
 
-Seven preview images are included in [`specimens/`](specimens). Five are the author-supplied images stored unmodified; `specimen-weight-compare.png` is a remake in the same kraft-paper Claude palette with a fuller parameter panel; `specimen-family6.png` is a Claude-palette sheet covering all six styles.
+Eight preview images are included in [`specimens/`](specimens). Five are the author-supplied images stored unmodified; `specimen-weight-compare.png` is a remake in the same kraft-paper Claude palette with a fuller parameter panel; `specimen-family6.png` is a Claude-palette sheet covering all six styles, and `specimen-italics.png` is a Claude-palette sheet for the three italic cuts.
 
 | File | Description |
 | --- | --- |
@@ -246,6 +247,7 @@ Seven preview images are included in [`specimens/`](specimens). Five are the aut
 | `specimen-code-ligatures.png` | Dark technical specimen documenting all 21 `calt` substitutions |
 | `specimen-vscode-3weights.png` | VSCode Dark+ style editor comparison of the three upright weights with syntax highlighting |
 | `specimen-family6.png` | Claude-palette kraft-paper sheet for all six styles: light/dark comparison, per-style metadata, and italic grid verification |
+| `specimen-italics.png` | Claude-palette sheet for the three italic cuts with a Regular 400 baseline for grid comparison |
 | `specimen-magazine-16x9.png` | 16:9 editorial spread on kraft paper with a Claude-style coral accent |
 | `specimen-weight-compare.png` | Kraft-paper Claude-style light/dark comparison with a full parameter panel, per-weight metadata, and a character-grid check |
 
@@ -289,6 +291,15 @@ Seven preview images are included in [`specimens/`](specimens). Five are the aut
     </td>
     <td valign="top">
       <sub>Six independent outlines, 3 weights x 2 slopes.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="specimens/specimen-italics.png" width="420" alt="Claude-palette sheet for the three NianMono italic cuts"><br>
+      <sub>08 / Italics · 三款斜体与正体基准格线</sub>
+    </td>
+    <td valign="top">
+      <sub>Three real italic outlines, all at -12 degrees.</sub>
     </td>
   </tr>
 </table>
@@ -343,7 +354,7 @@ NianMono/
 │   └── wechat-pay.png           Support QR code
 ├── fonts/                       Six original TTF files
 ├── scripts/                     Specimen renderers
-└── specimens/                   Six preview images
+└── specimens/                   Eight preview images
 ```
 
 ## Building the specimens
@@ -361,9 +372,10 @@ python scripts/render_magazine.py
 python scripts/render_pick.py
 python scripts/render_weight_compare_kraft.py
 python scripts/render_family6.py
+python scripts/render_italics.py
 ```
 
-`scripts/render_nian_specimen.py` writes the conventional light and dark specimens plus the weight and code specimens. Characters missing from `cmap` are skipped and reported to standard error, so a specimen only ever lists glyphs the font actually covers. `scripts/render_weight_compare_kraft.py` produces the parameter-panel comparison; `scripts/render_family6.py` produces the six-style sheet with italic grid verification. Five images in `specimens/` are the author-supplied previews; the sixth is the remake and the seventh is the six-style sheet described above, and the scripts let you regenerate the same visual language from the binaries.
+`scripts/render_nian_specimen.py` writes the conventional light and dark specimens plus the weight and code specimens. Characters missing from `cmap` are skipped and reported to standard error, so a specimen only ever lists glyphs the font actually covers. `scripts/render_weight_compare_kraft.py` produces the parameter-panel comparison; `scripts/render_family6.py` produces the six-style sheet with italic grid verification; `scripts/render_italics.py` produces the italic-only sheet. Five images in `specimens/` are the author-supplied previews; the sixth is the remake, the seventh is the six-style sheet, and the eighth is the italic sheet described above, and the scripts let you regenerate the same visual language from the binaries.
 
 ## Contributing
 
