@@ -10,11 +10,13 @@ Initial open-source release.
 
 ### Added
 
-- Three separately drawn static weights: Regular 400, Medium 500, Bold 700.
-- 30,646 glyphs and 30,912 Unicode codepoints per file, with identical `cmap` tables across all three.
+- Six separately drawn static styles: three upright weights (Regular 400, Medium 500, Bold 700) and three italic counterparts.
+- 30,646 glyphs and 30,912 Unicode codepoints per file, with identical `cmap` tables across all six.
 - True monospace grid with 600-unit half-width and 1200-unit full-width advances on a 1000-unit em.
 - One `GSUB` feature, `calt`, with 21 programming ligatures for arrows and comparison operators.
-- Six author-supplied specimen images.
+- Three real italic outlines: `italicAngle` -12, `caretSlopeRise/Run` 1000/213, ITALIC bit set in `macStyle` and `fsSelection`; CJK punctuation, full-width quotes, and ligature glyphs are sheared together.
+- Identical per-codepoint advances across all six files; lsb matches `glyf` xMin in every file.
+- Five author-supplied specimen images, one kraft-paper parameter-panel remake, and one six-style Claude-palette sheet.
 - Machine-readable font analysis in `data/nianmono.json`.
 - Reproducible specimen renderers under `scripts/`.
 - Bilingual documentation and SIL Open Font License 1.1 declaration.
@@ -22,4 +24,4 @@ Initial open-source release.
 ### Notes
 
 - The family is static: no variable tables, axes, or named instances.
-- No italic or oblique cut is supplied; do not synthesize one.
+- Italic cuts are real outlines; no oblique cut or synthetic slant is needed.

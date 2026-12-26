@@ -9,8 +9,11 @@
 | 文件 | 子家族 | `usWeightClass` | PostScript 名 | `fsSelection` | 版本 | 可变 |
 | --- | --- | --- | --- | --- | --- | --- |
 | `NianMono-Regular.ttf` | Regular | 400 | NianMono-Regular | 192 | 1.000 | 静态 |
+| `NianMono-Italic.ttf` | Italic | 400 | NianMono-Italic | 129 | 1.000 | 静态 |
 | `NianMono-Medium.ttf` | Medium | 500 | NianMono-Medium | 128 | 1.000 | 静态 |
+| `NianMono-MediumItalic.ttf` | Medium Italic | 500 | NianMono-MediumItalic | 129 | 1.000 | 静态 |
 | `NianMono-Bold.ttf` | Bold | 700 | NianMono-Bold | 160 | 1.000 | 静态 |
+| `NianMono-BoldItalic.ttf` | Bold Italic | 700 | NianMono-BoldItalic | 161 | 1.000 | 静态 |
 
 ## 通用度量
 
@@ -28,18 +31,23 @@
 | 轮廓格式 | TrueType | `glyf` / `loca` |
 | 特性标签 | 仅 `calt` | `GSUB` |
 | `GSUB` 查找表 | 48 | `GSUB` |
-| 可变字体 | 否，`fvar`、`gvar`、`HVAR`、`avar` 均缺失 | — |
-| 斜体或倾斜体 | 未提供 | `head.macStyle`、`OS/2.fsSelection` |
+| 可变字体 | 否，六款 `fvar`、`gvar`、`HVAR`、`avar` 均缺失 | — |
+| `post.italicAngle` | 0（正体）/ -12（斜体） | `post` |
+| `caretSlopeRise/Run` | 三款斜体均为 1000 / 213 | `hhea` |
+| 斜体字面 | 3 款（真实轮廓） | `head.macStyle`、`OS/2.fsSelection` |
 
-三个文件的 `cmap` 表完全一致，字形集与步进集合相同；差别只在轮廓与字重相关标志位。
+六个文件的 `cmap` 表完全一致，字形集与步进集合相同；差别只在轮廓与字面相关标志位。可用 `data/nianmono.json` 中的 `advance_identical_across_files` 核验。
 
 ## 字重标志位
 
 | 子家族 | `macStyle` | `fsSelection` | 含义 |
 | --- | --- | --- | --- |
 | Regular 400 | 0 | 192 | 置 Regular 位，家族默认字面 |
+| Italic 400 | 2 | 129 | 置 ITALIC 位 |
+| Medium Italic 500 | 2 | 129 | 置 ITALIC 位 |
 | Medium 500 | 0 | 128 | 既未置 Regular 位也未置 Bold 位 |
 | Bold 700 | 1 | 160 | 置 Bold 位 |
+| Bold Italic 700 | 3 | 161 | 同时置 Bold 与 ITALIC 位 |
 
 ## OpenType 特性：calt
 
@@ -83,3 +91,13 @@
 ## 格线验证
 
 `specimens/specimen-weight-compare.png` 含字符格线验证：同一段文字分别以 Regular 400、Medium 500、Bold 700 排三行，按半角格（12px 字号下 0.6em）逐格画竖线。由于字体只有 600 与 1200 两种步进，且 `calt` 替换不改变步进，三行的起止落在完全相同的格边界上。每个字重都标了文件名、`usWeightClass`、PostScript 名、`macStyle` 与 `fsSelection`。
+
+## 斜体实现
+
+三款斜体（`NianMono-Italic.ttf`、`NianMono-MediumItalic.ttf`、`NianMono-BoldItalic.ttf`）的 `post.italicAngle` 为 -12，`hhea.caretSlopeRise` 为 1000，`hhea.caretSlopeRun` 为 213；`macStyle` 与 `fsSelection` 的 ITALIC 位均已置位，因此 `fc-scan` 会识别为同家族的斜体字面。
+
+倾斜作用于轮廓本身，并非渲染器合成：汉字、中文标点、全角引号与 21 个连字字形一并右倾。六款文件中，`hmtx` 的 lsb 与 `glyf` 的 xMin 在全部 30,633 个非空字形上完全相等，斜体的左边距按倾斜后的轮廓重新计算。
+
+步进完全未动：30,912 个已映射码位在六款文件上的步进值（0、600、1200）逐码位一致；`calt` 替换后 `spacer` 仍带 600 单位步进，连字前后总宽度不变。`specimen-family6.png` 的格线验证可见斜体行与对应正体行起止落在同一格边界。
+
+斜体二进制比正体大约 1.3 MB，原因是倾斜后的轮廓坐标不再适合 TrueType 的短坐标压缩，属正常现象，不影响渲染与度量。

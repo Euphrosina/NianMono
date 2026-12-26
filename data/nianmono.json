@@ -1,7 +1,7 @@
 {
   "family": "NianMono",
   "version": "1.000",
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "files": [
     {
       "file": "NianMono-Regular.ttf",
@@ -21,6 +21,78 @@
       "unitsPerEm": 1000,
       "numGlyphs": 30646,
       "codepoints": 30912,
+      "italicAngle": 0.0,
+      "caretSlopeRise": 1,
+      "caretSlopeRun": 0,
+      "hhea": {
+        "ascender": 940,
+        "descender": -260,
+        "lineGap": 0
+      },
+      "advance_widths": [
+        0,
+        600,
+        1200
+      ],
+      "tables": [
+        "GSUB",
+        "GlyphOrder",
+        "OS/2",
+        "cmap",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post",
+        "prep"
+      ],
+      "cmap_subtables": [
+        {
+          "platformID": 0,
+          "platEncID": 3,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 1,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 10,
+          "format": 12
+        }
+      ],
+      "features": [
+        "calt"
+      ],
+      "variable_tables": []
+    },
+    {
+      "file": "NianMono-Italic.ttf",
+      "size_bytes": 15834352,
+      "family": "NianMono",
+      "subfamily": "Italic",
+      "full_name": "NianMono Italic",
+      "version": "Version 1.000",
+      "postscript": "NianMono-Italic",
+      "typographic_family": "NianMono",
+      "typographic_subfamily": "Italic",
+      "usWeightClass": 400,
+      "usWidthClass": 5,
+      "fsType": 0,
+      "fsSelection": 129,
+      "macStyle": 2,
+      "unitsPerEm": 1000,
+      "numGlyphs": 30646,
+      "codepoints": 30912,
+      "italicAngle": -12.0,
+      "caretSlopeRise": 1000,
+      "caretSlopeRun": 213,
       "hhea": {
         "ascender": 940,
         "descender": -260,
@@ -87,6 +159,78 @@
       "unitsPerEm": 1000,
       "numGlyphs": 30646,
       "codepoints": 30912,
+      "italicAngle": 0.0,
+      "caretSlopeRise": 1,
+      "caretSlopeRun": 0,
+      "hhea": {
+        "ascender": 940,
+        "descender": -260,
+        "lineGap": 0
+      },
+      "advance_widths": [
+        0,
+        600,
+        1200
+      ],
+      "tables": [
+        "GSUB",
+        "GlyphOrder",
+        "OS/2",
+        "cmap",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post",
+        "prep"
+      ],
+      "cmap_subtables": [
+        {
+          "platformID": 0,
+          "platEncID": 3,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 1,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 10,
+          "format": 12
+        }
+      ],
+      "features": [
+        "calt"
+      ],
+      "variable_tables": []
+    },
+    {
+      "file": "NianMono-MediumItalic.ttf",
+      "size_bytes": 16202664,
+      "family": "NianMono",
+      "subfamily": "Medium Italic",
+      "full_name": "NianMono Medium Italic",
+      "version": "Version 1.000",
+      "postscript": "NianMono-MediumItalic",
+      "typographic_family": "NianMono",
+      "typographic_subfamily": "Medium Italic",
+      "usWeightClass": 500,
+      "usWidthClass": 5,
+      "fsType": 0,
+      "fsSelection": 129,
+      "macStyle": 2,
+      "unitsPerEm": 1000,
+      "numGlyphs": 30646,
+      "codepoints": 30912,
+      "italicAngle": -12.0,
+      "caretSlopeRise": 1000,
+      "caretSlopeRun": 213,
       "hhea": {
         "ascender": 940,
         "descender": -260,
@@ -153,6 +297,78 @@
       "unitsPerEm": 1000,
       "numGlyphs": 30646,
       "codepoints": 30912,
+      "italicAngle": 0.0,
+      "caretSlopeRise": 1,
+      "caretSlopeRun": 0,
+      "hhea": {
+        "ascender": 940,
+        "descender": -260,
+        "lineGap": 0
+      },
+      "advance_widths": [
+        0,
+        600,
+        1200
+      ],
+      "tables": [
+        "GSUB",
+        "GlyphOrder",
+        "OS/2",
+        "cmap",
+        "gasp",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post",
+        "prep"
+      ],
+      "cmap_subtables": [
+        {
+          "platformID": 0,
+          "platEncID": 3,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 1,
+          "format": 4
+        },
+        {
+          "platformID": 3,
+          "platEncID": 10,
+          "format": 12
+        }
+      ],
+      "features": [
+        "calt"
+      ],
+      "variable_tables": []
+    },
+    {
+      "file": "NianMono-BoldItalic.ttf",
+      "size_bytes": 16250784,
+      "family": "NianMono",
+      "subfamily": "Bold Italic",
+      "full_name": "NianMono Bold Italic",
+      "version": "Version 1.000",
+      "postscript": "NianMono-BoldItalic",
+      "typographic_family": "NianMono",
+      "typographic_subfamily": "Bold Italic",
+      "usWeightClass": 700,
+      "usWidthClass": 5,
+      "fsType": 0,
+      "fsSelection": 161,
+      "macStyle": 3,
+      "unitsPerEm": 1000,
+      "numGlyphs": 30646,
+      "codepoints": 30912,
+      "italicAngle": -12.0,
+      "caretSlopeRise": 1000,
+      "caretSlopeRun": 213,
       "hhea": {
         "ascender": 940,
         "descender": -260,
@@ -532,5 +748,14 @@
   ],
   "calt_lookups": 48,
   "unclassified_codepoints": 0,
-  "cmap_identical_across_files": true
+  "cmap_identical_across_files": true,
+  "styles": 6,
+  "weights": 3,
+  "italic": {
+    "angle": -12,
+    "caretSlopeRise": 1000,
+    "caretSlopeRun": 213,
+    "note": "Three italic cuts share identical advances with their upright counterparts; lsb matches xMin in every file."
+  },
+  "advance_identical_across_files": true
 }

@@ -4,16 +4,16 @@ English | [简体中文](README.zh-CN.md)
 
 [![License: OFL 1.1](https://img.shields.io/badge/license-OFL--1.1-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.000-informational.svg)](CHANGELOG.md)
-[![Weights](https://img.shields.io/badge/weights-3-informational.svg)](#the-family)
+[![Styles](https://img.shields.io/badge/styles-6-informational.svg)](#the-family)
 [![Glyphs](https://img.shields.io/badge/glyphs-30%2C646-informational.svg)](#technical-specification)
 [![Unicode](https://img.shields.io/badge/codepoints-30%2C912-informational.svg)](#character-coverage)
 [![Variable](https://img.shields.io/badge/variable--font-no-lightgrey.svg)](#variable-font-status)
 [![Release](https://img.shields.io/badge/release-v1.000-green.svg)](https://github.com/Euphrosina/NianMono/releases/tag/v1.000)
 
-NianMono is an open-source monospace typeface built for code, terminal output, tables, and mixed Chinese-Latin setting. The family ships three separately drawn static weights: Regular 400, Medium 500, and Bold 700. Every metric, glyph count, feature, and character statistic in this repository was read directly from the distributed TTF binaries with `fonttools`; nothing is inferred from a specimen image.
+NianMono is an open-source monospace typeface built for code, terminal output, tables, and mixed Chinese-Latin setting. The family ships six separately drawn static styles: three upright weights (Regular 400, Medium 500, Bold 700) and their italic counterparts. Every metric, glyph count, feature, and character statistic in this repository was read directly from the distributed TTF binaries with `fonttools`; nothing is inferred from a specimen image.
 
 > [!NOTE]
-> NianMono is a static family. None of the three files contains `fvar`, `gvar`, `HVAR`, or `avar`, so there are no variable axes and no interpolation between weights. Do not synthesize bold or build a weight slider from CSS `font-weight`.
+> NianMono is a static family. None of the six files contains `fvar`, `gvar`, `HVAR`, or `avar`, so there are no variable axes and no interpolation between weights. Do not synthesize bold or build a weight slider from CSS `font-weight`.
 
 ## Table of contents
 
@@ -41,7 +41,8 @@ NianMono is an open-source monospace typeface built for code, terminal output, t
 | Family name | NianMono |
 | Version | 1.000 |
 | Format | TrueType (`*.ttf`) |
-| Weights | 3 (400, 500, 700) |
+| Styles | 6 (3 weights x 2 slopes) |
+| Italic angle | -12 degrees on Italic, Medium Italic, Bold Italic |
 | Width class | 5 (Normal) |
 | Units per em | 1000 |
 | Half-width advance | 600 |
@@ -53,29 +54,33 @@ NianMono is an open-source monospace typeface built for code, terminal output, t
 | Variable font | No |
 | Embedding | `fsType` 0; no license declared inside the binaries |
 
-The core idea is a strict 1:2 advance ratio. Half-width characters occupy 600 units and full-width CJK characters 1200 units on a 1000-unit em, so Chinese and Latin text stay on the same character grid and columns never drift in mixed-script lines. All three files have identical `cmap` tables, identical glyph counts, and identical advance sets.
+The core idea is a strict 1:2 advance ratio. Half-width characters occupy 600 units and full-width CJK characters 1200 units on a 1000-unit em, so Chinese and Latin text stay on the same character grid and columns never drift in mixed-script lines. All six files have identical `cmap` tables, identical glyph counts, and identical advance sets.
 
 ## The family
 
 | Subfamily | `usWeightClass` | PostScript name | File | `macStyle` | `fsSelection` |
 | --- | --- | --- | --- | --- | --- |
 | Regular | 400 | NianMono-Regular | NianMono-Regular.ttf | 0 | 192 |
+| Italic | 400 | NianMono-Italic | NianMono-Italic.ttf | 2 | 129 |
 | Medium | 500 | NianMono-Medium | NianMono-Medium.ttf | 0 | 128 |
+| Medium Italic | 500 | NianMono-MediumItalic | NianMono-MediumItalic.ttf | 2 | 129 |
 | Bold | 700 | NianMono-Bold | NianMono-Bold.ttf | 1 | 160 |
+| Bold Italic | 700 | NianMono-BoldItalic | NianMono-BoldItalic.ttf | 3 | 161 |
 
-The three weights are independent outlines, not synthetic variants of one master. Their `OS/2` and `head` flags differ in ways that matter to font menus:
+All six styles are independent outlines, not synthetic variants of one master. Their `OS/2` and `head` flags differ in ways that matter to font menus:
 
 - Regular 400 is the family's Regular bit (`fsSelection` 192, `macStyle` 0).
 - Medium 500 is flagged neither Regular nor Bold (`fsSelection` 128, `macStyle` 0), so some applications list it as a separate cut rather than the default face.
 - Bold 700 carries the Bold bit (`macStyle` 1, `fsSelection` 160).
+- Italic, Medium Italic, and Bold Italic carry the ITALIC bit (`macStyle` 2 / 3, `fsSelection` 129 / 161) with `post.italicAngle` -12 and `hhea.caretSlopeRise/Run` 1000/213.
 
-Recommended roles: Regular 400 for long body text and terminal defaults, Medium 500 for UI labels, secondary headings, and dark-theme code, Bold 700 for headlines and short emphasis.
+Recommended roles: Regular 400 for long body text and terminal defaults, Medium 500 for UI labels, secondary headings, and dark-theme code, Bold 700 for headlines and short emphasis. The three italic cuts are real outlines for comments, citations, and emphasis; never synthesize a slant.
 
 ## Design characteristics
 
 - **Grid.** 1000 units per em, `hhea` ascender 940, descender -260, line gap 0. Only three advance values exist in the whole font: 0, 600, and 1200.
 - **Monospace discipline.** Latin letters, digits, punctuation, CJK ideographs, kana, and box drawing all sit on the same 600/1200 grid. A CJK ideograph is exactly two Latin cells wide.
-- **Stroke and counters.** Flat terminals and open counters keep small sizes legible; the three weights increase ink without collapsing the counters.
+- **Stroke and counters.** Flat terminals and open counters keep small sizes legible; the upright weights increase ink without collapsing the counters.
 - **Scripts.** Latin (including Latin Extended Additional), Greek, Cyrillic, Hiragana, Katakana, Bopomofo, CJK Unified Ideographs, CJK Extension A, Kangxi radicals, box drawing, arrows, mathematical operators, and enclosed alphanumerics.
 - **Shaping.** One `GSUB` feature, `calt`, with 48 lookups. Contextual chaining detects operator sequences and substitutes a single ligature glyph; the advance width stays unchanged, so aligning columns survives ligature substitution.
 
@@ -120,6 +125,14 @@ If your tooling only exposes `font-weight: 400` and `font-weight: 700`, Medium 5
   src: url("fonts/NianMono-Bold.ttf") format("truetype");
 }
 
+@font-face {
+  font-family: "NianMono";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/NianMono-MediumItalic.ttf") format("truetype");
+}
+
 code, pre {
   font-family: "NianMono", monospace;
   font-weight: 400;
@@ -132,7 +145,7 @@ code, pre {
 .headline { font-weight: 700; }
 ```
 
-There is no italic or oblique file. Do not apply `font-style: italic` expecting a real oblique; browsers will synthesize one. `font-variant-ligatures: none` or `font-feature-settings: "calt" 0` disables the programming ligatures if you prefer plain operators.
+Italic cuts are supplied as real outlines. Declare them with `font-style: italic` in a separate `@font-face` block, for example `src: url("fonts/NianMono-MediumItalic.ttf")` with `font-weight: 500`. Do not rely on a synthesized slant. `font-variant-ligatures: none` or `font-feature-settings: "calt" 0` disables the programming ligatures if you prefer plain operators.
 
 ## Programming ligatures
 
@@ -195,18 +208,19 @@ Notable points:
 
 ## Variable font status
 
-NianMono is not a variable font. All three files were checked for `fvar`, `gvar`, `HVAR`, and `avar`; none are present. `usWidthClass` is a single value (5), so there is no width axis either. Weight changes must come from the three real files.
+NianMono is not a variable font. All six files were checked for `fvar`, `gvar`, `HVAR`, and `avar`; none are present. `usWidthClass` is a single value (5), so there is no width axis either. Weight and slope changes must come from the six real files.
 
 ## Specimens
 
-Six preview images are included in [`specimens/`](specimens). Five are the author-supplied images stored unmodified; `specimen-weight-compare.png` is a remake in the same kraft-paper Claude palette with a fuller parameter panel, per-weight metadata, and a character-grid check.
+Seven preview images are included in [`specimens/`](specimens). Five are the author-supplied images stored unmodified; `specimen-weight-compare.png` is a remake in the same kraft-paper Claude palette with a fuller parameter panel; `specimen-family6.png` is a Claude-palette sheet covering all six styles.
 
 | File | Description |
 | --- | --- |
 | `specimen-light.png` | Conventional single-column specimen on a light background |
 | `specimen-dark.png` | Conventional single-column specimen on a dark background for reversal checks |
 | `specimen-code-ligatures.png` | Dark technical specimen documenting all 21 `calt` substitutions |
-| `specimen-vscode-3weights.png` | VSCode Dark+ style editor comparison of the three weights with syntax highlighting |
+| `specimen-vscode-3weights.png` | VSCode Dark+ style editor comparison of the three upright weights with syntax highlighting |
+| `specimen-family6.png` | Claude-palette kraft-paper sheet for all six styles: light/dark comparison, per-style metadata, and italic grid verification |
 | `specimen-magazine-16x9.png` | 16:9 editorial spread on kraft paper with a Claude-style coral accent |
 | `specimen-weight-compare.png` | Kraft-paper Claude-style light/dark comparison with a full parameter panel, per-weight metadata, and a character-grid check |
 
@@ -229,7 +243,7 @@ Six preview images are included in [`specimens/`](specimens). Five are the autho
       <sub>03 / calt ligatures · 21 组连字实测</sub>
     </td>
     <td valign="top">
-      <img src="specimens/specimen-vscode-3weights.png" width="420" alt="VSCode Dark+ editor comparison of the three weights"><br>
+      <img src="specimens/specimen-vscode-3weights.png" width="420" alt="VSCode Dark+ editor comparison of the three upright weights"><br>
       <sub>04 / VSCode Dark+ · 三字重编辑器对比</sub>
     </td>
   </tr>
@@ -243,11 +257,20 @@ Six preview images are included in [`specimens/`](specimens). Five are the autho
       <sub>06 / Parameter panel · 浅深对照与参数全景</sub>
     </td>
   </tr>
+  <tr>
+    <td valign="top">
+      <img src="specimens/specimen-family6.png" width="420" alt="Claude-palette sheet for all six NianMono styles"><br>
+      <sub>07 / Six styles · 六款家族与斜体格线验证</sub>
+    </td>
+    <td valign="top">
+      <sub>Six independent outlines, 3 weights x 2 slopes.</sub>
+    </td>
+  </tr>
 </table>
 
 ## Editor's pick
 
-**Medium 500** is the most versatile cut. It holds up on both light and dark backgrounds without the greying of Regular 400 at small sizes or the heaviness of Bold 700 in longer lines, so a code editor and its UI labels can share one weight. This is a typographic recommendation based on the specimen renderings, not a quality ranking of the three outlines.
+**Medium 500** is the most versatile cut. It holds up on both light and dark backgrounds without the greying of Regular 400 at small sizes or the heaviness of Bold 700 in longer lines, so a code editor and its UI labels can share one weight. This is a typographic recommendation based on the specimen renderings, not a quality ranking of the six outlines.
 
 ## Technical specification
 
@@ -258,6 +281,8 @@ Six preview images are included in [`specimens/`](specimens). Five are the autho
 | PostScript name | `NianMono-<Subfamily>` | `name` ID 6 |
 | Version | 1.000 | `name` ID 5 |
 | `usWeightClass` | 400 / 500 / 700 | `OS/2` |
+| `post.italicAngle` | 0 / -12 | `post` |
+| `caretSlopeRise/Run` | 1000 / 213 (italics) | `hhea` |
 | `usWidthClass` | 5 | `OS/2` |
 | `unitsPerEm` | 1000 | `head` |
 | `fsType` | 0 | `OS/2` |
@@ -266,6 +291,7 @@ Six preview images are included in [`specimens/`](specimens). Five are the autho
 | `cmap` subtables | (0,3,4), (3,1,4), (3,10,12) | `cmap` |
 | Tables | `GSUB`, `OS/2`, `cmap`, `gasp`, `glyf`, `head`, `hhea`, `hmtx`, `loca`, `maxp`, `name`, `post`, `prep` | sfnt directory |
 | Feature tags | `calt` | `GSUB` |
+| Italic bit | `macStyle` 2/3; `fsSelection` 129/161 | `head`, `OS/2` |
 | `GSUB` lookups | 48 | `GSUB` |
 | Variable tables | none | `fvar`, `gvar`, `HVAR`, `avar` |
 
@@ -290,7 +316,7 @@ NianMono/
 │   ├── TECHNICAL.md             Full technical report
 │   ├── TECHNICAL.zh-CN.md        Full technical report (Chinese)
 │   └── wechat-pay.png           Support QR code
-├── fonts/                       Three original TTF files
+├── fonts/                       Six original TTF files
 ├── scripts/                     Specimen renderers
 └── specimens/                   Six preview images
 ```
@@ -309,9 +335,10 @@ python scripts/render_vscode.py --cols 3
 python scripts/render_magazine.py
 python scripts/render_pick.py
 python scripts/render_weight_compare_kraft.py
+python scripts/render_family6.py
 ```
 
-`scripts/render_nian_specimen.py` writes the conventional light and dark specimens plus the weight and code specimens. Characters missing from `cmap` are skipped and reported to standard error, so a specimen only ever lists glyphs the font actually covers. `scripts/render_weight_compare_kraft.py` produces the parameter-panel comparison. Five images in `specimens/` are the author-supplied previews; the sixth is the remake described above, and the scripts let you regenerate the same visual language from the binaries.
+`scripts/render_nian_specimen.py` writes the conventional light and dark specimens plus the weight and code specimens. Characters missing from `cmap` are skipped and reported to standard error, so a specimen only ever lists glyphs the font actually covers. `scripts/render_weight_compare_kraft.py` produces the parameter-panel comparison; `scripts/render_family6.py` produces the six-style sheet with italic grid verification. Five images in `specimens/` are the author-supplied previews; the sixth is the remake and the seventh is the six-style sheet described above, and the scripts let you regenerate the same visual language from the binaries.
 
 ## Contributing
 

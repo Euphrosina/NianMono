@@ -2,7 +2,7 @@
 
 [English](GLYPHS.md) | 简体中文
 
-数据来源：`fonts/NianMono-Regular.ttf` 的 `cmap` 表，使用 `fonttools` 读取；另两款字重的 `cmap` 完全一致。机器可读形式见 [`data/nianmono.json`](../data/nianmono.json)。
+数据来源：`fonts/NianMono-Regular.ttf` 的 `cmap` 表，使用 `fonttools` 读取；其余五款字面的 `cmap` 完全一致。机器可读形式见 [`data/nianmono.json`](../data/nianmono.json)。
 
 已映射码位总数：**30,912**。每文件字形数：**30,646**。
 

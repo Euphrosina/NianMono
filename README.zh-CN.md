@@ -4,16 +4,16 @@
 
 [![License: OFL 1.1](https://img.shields.io/badge/license-OFL--1.1-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.000-informational.svg)](CHANGELOG.md)
-[![Weights](https://img.shields.io/badge/weights-3-informational.svg)](#字体家族)
+[![Styles](https://img.shields.io/badge/styles-6-informational.svg)](#字体家族)
 [![Glyphs](https://img.shields.io/badge/glyphs-30%2C646-informational.svg)](#技术规格)
 [![Unicode](https://img.shields.io/badge/codepoints-30%2C912-informational.svg)](#字符覆盖)
 [![Variable](https://img.shields.io/badge/variable--font-no-lightgrey.svg)](#可变字体状态)
 [![Release](https://img.shields.io/badge/release-v1.000-green.svg)](https://github.com/Euphrosina/NianMono/releases/tag/v1.000)
 
-NianMono 是一套开源等宽字体，面向代码、终端输出、表格与中英文混排。家族提供三个分别绘制的静态字重：Regular 400、Medium 500、Bold 700。本仓库中的全部度量、字形数、特性与字符统计均使用 `fonttools` 直接读取分发的 TTF 二进制文件得出，没有从样张图片反推任何参数。
+NianMono 是一套开源等宽字体，面向代码、终端输出、表格与中英文混排。家族提供六款分别绘制的静态字面：三档正体字重（Regular 400、Medium 500、Bold 700）与各自配套的斜体。本仓库中的全部度量、字形数、特性与字符统计均使用 `fonttools` 直接读取分发的 TTF 二进制文件得出，没有从样张图片反推任何参数。
 
 > [!NOTE]
-> NianMono 是静态字体家族。三个文件均不含 `fvar`、`gvar`、`HVAR`、`avar` 表，因此没有任何可变轴，字重之间也不存在插值。请勿使用伪粗，也不要用 CSS `font-weight` 搭字重滑块来模拟可变字体。
+> NianMono 是静态字体家族。六个文件均不含 `fvar`、`gvar`、`HVAR`、`avar` 表，因此没有任何可变轴，字重之间也不存在插值。请勿使用伪粗，也不要用 CSS `font-weight` 搭字重滑块来模拟可变字体。
 
 ## 目录
 
@@ -41,7 +41,8 @@ NianMono 是一套开源等宽字体，面向代码、终端输出、表格与�
 | 字体家族名 | NianMono |
 | 版本 | 1.000 |
 | 格式 | TrueType（`*.ttf`） |
-| 字重 | 3 个（400、500、700） |
+| 字面数 | 6 款（3 字重 × 2 倾斜） |
+| 斜体倾角 | Italic、Medium Italic、Bold Italic 均为 -12 度 |
 | 宽度等级 | 5（正常） |
 | 每 em 单位数 | 1000 |
 | 半角步进 | 600 |
@@ -53,23 +54,27 @@ NianMono 是一套开源等宽字体，面向代码、终端输出、表格与�
 | 可变字体 | 否 |
 | 嵌入许可 | `fsType` 0；二进制内未声明授权 |
 
-核心是严格的 1:2 步进关系：在 1000 单位每 em 的网格上，半角字符占 600 单位、全角汉字占 1200 单位，中文与拉丁字母落在同一套字符格子里，中英混排时列位不会漂移。三个文件的 `cmap` 表、字形数与步进集合完全一致。
+核心是严格的 1:2 步进关系：在 1000 单位每 em 的网格上，半角字符占 600 单位、全角汉字占 1200 单位，中文与拉丁字母落在同一套字符格子里，中英混排时列位不会漂移。六个文件的 `cmap` 表、字形数与步进集合完全一致。
 
 ## 字体家族
 
 | 子家族 | `usWeightClass` | PostScript 名 | 文件 | `macStyle` | `fsSelection` |
 | --- | --- | --- | --- | --- | --- |
 | Regular | 400 | `NianMono-Regular` | `NianMono-Regular.ttf` | 0 | 192 |
+| Italic | 400 | `NianMono-Italic` | `NianMono-Italic.ttf` | 2 | 129 |
 | Medium | 500 | `NianMono-Medium` | `NianMono-Medium.ttf` | 0 | 128 |
+| Medium Italic | 500 | `NianMono-MediumItalic` | `NianMono-MediumItalic.ttf` | 2 | 129 |
 | Bold | 700 | `NianMono-Bold` | `NianMono-Bold.ttf` | 1 | 160 |
+| Bold Italic | 700 | `NianMono-BoldItalic` | `NianMono-BoldItalic.ttf` | 3 | 161 |
 
-三个字重是各自独立的轮廓，不是同一母版的合成变体。它们在 `OS/2` 与 `head` 中的标志位差别会直接影响字体菜单：
+六款字面均为各自独立的轮廓，不是同一母版的合成变体。它们在 `OS/2` 与 `head` 中的标志位差别会直接影响字体菜单：
 
 - Regular 400 是家族的 Regular 位（`fsSelection` 192，`macStyle` 0）。
 - Medium 500 既未标 Regular 也未标 Bold（`fsSelection` 128，`macStyle` 0），部分应用会把它列为独立字款而非默认字面。
 - Bold 700 带 Bold 位（`macStyle` 1，`fsSelection` 160）。
+- Italic、Medium Italic、Bold Italic 均置 ITALIC 位（`macStyle` 2 / 3，`fsSelection` 129 / 161），`post.italicAngle` 为 -12，`hhea.caretSlopeRise/Run` 为 1000/213。
 
-推荐分工：Regular 400 用于长正文与终端默认字面；Medium 500 用于 UI 标签、次级标题与深色主题代码；Bold 700 用于标题与短句强调。
+推荐分工：Regular 400 用于长正文与终端默认字面；Medium 500 用于 UI 标签、次级标题与深色主题代码；Bold 700 用于标题与短句强调。三款斜体是真实轮廓，适合注释、引用与强调，请勿依赖浏览器合成斜切。
 
 ## 设计特点
 
@@ -120,6 +125,14 @@ NianMono 是一套开源等宽字体，面向代码、终端输出、表格与�
   src: url("fonts/NianMono-Bold.ttf") format("truetype");
 }
 
+@font-face {
+  font-family: "NianMono";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/NianMono-MediumItalic.ttf") format("truetype");
+}
+
 code, pre {
   font-family: "NianMono", monospace;
   font-weight: 400;
@@ -132,7 +145,7 @@ code, pre {
 .headline { font-weight: 700; }
 ```
 
-家族没有斜体或倾斜体文件。请勿用 `font-style: italic` 期待真实倾斜体，浏览器只会合成一个。若想保留原始运算符，可用 `font-variant-ligatures: none` 或 `font-feature-settings: "calt" 0` 关闭编程连字。
+家族提供真实斜体轮廓。请在独立的 `@font-face` 块中以 `font-style: italic` 声明，例如 `src: url("fonts/NianMono-MediumItalic.ttf")` 搭配 `font-weight: 500`，不要依赖合成的斜切。若想保留原始运算符，可用 `font-variant-ligatures: none` 或 `font-feature-settings: "calt" 0` 关闭编程连字。
 
 ## 编程连字
 
@@ -195,18 +208,19 @@ code, pre {
 
 ## 可变字体状态
 
-NianMono 不是可变字体。三个文件均已检查 `fvar`、`gvar`、`HVAR`、`avar` 表，全部缺失。`usWidthClass` 只有一个固定值（5），因此同样没有宽度轴。字重变化必须来自三个真实文件。
+NianMono 不是可变字体。六个文件均已检查 `fvar`、`gvar`、`HVAR`、`avar` 表，全部缺失。`usWidthClass` 只有一个固定值（5），因此同样没有宽度轴。字重与倾斜变化必须来自六个真实文件。
 
 ## 字体样张
 
-[`specimens/`](specimens) 收录六张预览图。其中五张为作者提供并原样保存；`specimen-weight-compare.png` 是沿用牛皮纸 Claude 配色重制的版本，参数面板更全面，含逐字重元数据与字符格线验证。
+[`specimens/`](specimens) 收录七张预览图。其中五张为作者提供并原样保存；`specimen-weight-compare.png` 是沿用牛皮纸 Claude 配色重制的参数全景版；`specimen-family6.png` 是 Claude 配色的六款总览图。
 
 | 文件 | 说明 |
 | --- | --- |
 | `specimen-light.png` | 常规单栏样张，浅底深字 |
 | `specimen-dark.png` | 常规单栏样张，深底浅字，用于检验反白 |
 | `specimen-code-ligatures.png` | 深色技术风样张，逐条记录 21 组 `calt` 替换 |
-| `specimen-vscode-3weights.png` | VSCode Dark+ 风格编辑器三字重对比，含语法高亮 |
+| `specimen-vscode-3weights.png` | VSCode Dark+ 风格编辑器三字重正体对比，含语法高亮 |
+| `specimen-family6.png` | Claude 配色牛皮纸六款总览：浅深对照、逐款参数与斜体格线验证 |
 | `specimen-magazine-16x9.png` | 16:9 牛皮纸杂志跨页，Claude 风格珊瑚橙配色 |
 | `specimen-weight-compare.png` | 牛皮纸 Claude 配色浅深对照，含逐字重参数、代码样本、灰度递进与格线验证 |
 
@@ -229,7 +243,7 @@ NianMono 不是可变字体。三个文件均已检查 `fvar`、`gvar`、`HVAR`�
       <sub>03 / 21 组连字实测</sub>
     </td>
     <td valign="top">
-      <img src="specimens/specimen-vscode-3weights.png" width="420" alt="VSCode Dark+ 风格三字重编辑器对比"><br>
+      <img src="specimens/specimen-vscode-3weights.png" width="420" alt="VSCode Dark+ 风格三字重正体编辑器对比"><br>
       <sub>04 / VSCode Dark+ 三字重对比</sub>
     </td>
   </tr>
@@ -243,11 +257,20 @@ NianMono 不是可变字体。三个文件均已检查 `fvar`、`gvar`、`HVAR`�
       <sub>06 / 参数全景与格线验证</sub>
     </td>
   </tr>
+  <tr>
+    <td valign="top">
+      <img src="specimens/specimen-family6.png" width="420" alt="Claude 配色 NianMono 六款家族总览"><br>
+      <sub>07 / 六款家族与斜体格线验证</sub>
+    </td>
+    <td valign="top">
+      <sub>六套独立轮廓，3 字重 × 2 倾斜。</sub>
+    </td>
+  </tr>
 </table>
 
 ## 编辑推荐
 
-**Medium 500** 是最通用的一档。它在浅底与深底都站得住，既没有 Regular 400 在小字号下的发灰，也没有 Bold 700 在较长行里的偏重，因此代码编辑器与其 UI 标签可以共用一档。这是基于样张渲染效果的排版建议，不是对三套轮廓的质量排序。
+**Medium 500** 是最通用的一档。它在浅底与深底都站得住，既没有 Regular 400 在小字号下的发灰，也没有 Bold 700 在较长行里的偏重，因此代码编辑器与其 UI 标签可以共用一档。这是基于样张渲染效果的排版建议，不是对六套轮廓的质量排序。
 
 ## 技术规格
 
@@ -258,6 +281,8 @@ NianMono 不是可变字体。三个文件均已检查 `fvar`、`gvar`、`HVAR`�
 | PostScript 名 | `NianMono-<子家族名>` | `name` ID 6 |
 | 版本 | 1.000 | `name` ID 5 |
 | `usWeightClass` | 400 / 500 / 700 | `OS/2` |
+| `post.italicAngle` | 0 / -12 | `post` |
+| `caretSlopeRise/Run` | 1000 / 213（斜体） | `hhea` |
 | `usWidthClass` | 5 | `OS/2` |
 | `unitsPerEm` | 1000 | `head` |
 | `fsType` | 0 | `OS/2` |
@@ -266,6 +291,7 @@ NianMono 不是可变字体。三个文件均已检查 `fvar`、`gvar`、`HVAR`�
 | `cmap` 子表 | (0,3,4)、(3,1,4)、(3,10,12) | `cmap` |
 | 数据表 | `GSUB`、`OS/2`、`cmap`、`gasp`、`glyf`、`head`、`hhea`、`hmtx`、`loca`、`maxp`、`name`、`post`、`prep` | sfnt 目录 |
 | 特性标签 | `calt` | `GSUB` |
+| ITALIC 位 | `macStyle` 2/3；`fsSelection` 129/161 | `head`、`OS/2` |
 | `GSUB` 查找表 | 48 | `GSUB` |
 | 可变字体表 | 无 | `fvar`、`gvar`、`HVAR`、`avar` |
 
@@ -290,9 +316,9 @@ NianMono/
 │   ├── TECHNICAL.md             完整技术报告
 │   ├── TECHNICAL.zh-CN.md       完整技术报告（中文）
 │   └── wechat-pay.png          收款码
-├── fonts/                      三个原始 TTF 文件
+├── fonts/                      六个原始 TTF 文件
 ├── scripts/                    样张渲染脚本
-└── specimens/                  六张预览图
+└── specimens/                  七张预览图
 ```
 
 ## 生成样张
@@ -309,9 +335,10 @@ python scripts/render_vscode.py --cols 3
 python scripts/render_magazine.py
 python scripts/render_pick.py
 python scripts/render_weight_compare_kraft.py
+python scripts/render_family6.py
 ```
 
-`scripts/render_nian_specimen.py` 输出常规浅色与深色样张，以及字重对照与连字样张。字体缺失的字符会被跳过并在标准错误中告警，因此样张只列出字体真正覆盖的字。`scripts/render_weight_compare_kraft.py` 生成参数全景对比图。`specimens/` 中五张为作者提供的预览图，第六张为上文所述重制版；脚本可用于从二进制复现同一套视觉语言。
+`scripts/render_nian_specimen.py` 输出常规浅色与深色样张，以及字重对照与连字样张。字体缺失的字符会被跳过并在标准错误中告警，因此样张只列出字体真正覆盖的字。`scripts/render_weight_compare_kraft.py` 生成参数全景对比图；`scripts/render_family6.py` 生成含斜体格线验证的六款总览图。`specimens/` 中五张为作者提供的预览图，第六张为上文所述重制版，第七张为六款总览图；脚本可用于从二进制复现同一套视觉语言。
 
 ## 参与贡献
 

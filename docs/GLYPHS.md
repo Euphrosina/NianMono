@@ -2,7 +2,7 @@
 
 English | [简体中文](GLYPHS.zh-CN.md)
 
-Source: `cmap` of `fonts/NianMono-Regular.ttf`, read with `fonttools`. The other two weights have identical `cmap` tables. Machine-readable form: [`data/nianmono.json`](../data/nianmono.json).
+Source: `cmap` of `fonts/NianMono-Regular.ttf`, read with `fonttools`. The other five styles have identical `cmap` tables. Machine-readable form: [`data/nianmono.json`](../data/nianmono.json).
 
 Total mapped codepoints: **30,912**. Glyphs per file: **30,646**.
 

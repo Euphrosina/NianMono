@@ -9,8 +9,11 @@ Every value in this report was read directly from the distributed TTF binaries w
 | File | Subfamily | `usWeightClass` | PostScript name | `fsSelection` | Version | Variable |
 | --- | --- | --- | --- | --- | --- | --- |
 | `NianMono-Regular.ttf` | Regular | 400 | NianMono-Regular | 192 | 1.000 | 静态 |
+| `NianMono-Italic.ttf` | Italic | 400 | NianMono-Italic | 129 | 1.000 | 静态 |
 | `NianMono-Medium.ttf` | Medium | 500 | NianMono-Medium | 128 | 1.000 | 静态 |
+| `NianMono-MediumItalic.ttf` | Medium Italic | 500 | NianMono-MediumItalic | 129 | 1.000 | 静态 |
 | `NianMono-Bold.ttf` | Bold | 700 | NianMono-Bold | 160 | 1.000 | 静态 |
+| `NianMono-BoldItalic.ttf` | Bold Italic | 700 | NianMono-BoldItalic | 161 | 1.000 | 静态 |
 
 ## Common metrics
 
@@ -28,18 +31,26 @@ Every value in this report was read directly from the distributed TTF binaries w
 | Outline format | TrueType | `glyf` / `loca` |
 | Feature tags | `calt` only | `GSUB` |
 | `GSUB` lookups | 48 | `GSUB` |
-| Variable font | No; `fvar`, `gvar`, `HVAR`, `avar` absent | — |
-| Italic or oblique cut | None supplied | `head.macStyle`, `OS/2.fsSelection` |
+| Variable font | No; `fvar`, `gvar`, `HVAR`, `avar` absent in all six | — |
+| `post.italicAngle` | 0 (upright) / -12 (italic) | `post` |
+| `caretSlopeRise/Run` | 1000 / 213 in the three italics | `hhea` |
+| Italic cuts | 3 supplied (real outlines) | `head.macStyle`, `OS/2.fsSelection` |
 
-The `cmap` table is byte-identical across the three files. All three contain the same glyph set and the same advance set; only the outlines and the weight-related flags differ.
+The `cmap` table is byte-identical across the six files. All six contain the same glyph set and the same advance set; only the outlines and the style-related flags differ. Verify with `data/nianmono.json`: `advance_identical_across_files` is true.
 
 ## Weight flags
 
 | Subfamily | `macStyle` | `fsSelection` | Meaning |
 | --- | --- | --- | --- |
 | Regular 400 | 0 | 192 | Regular bit set; family default |
+| Italic 400 | 2 | 129 | ITALIC bit set |
+| Medium Italic 500 | 2 | 129 | ITALIC bit set |
 | Medium 500 | 0 | 128 | Neither Regular nor Bold bit set |
+| Italic 400 | 2 | 129 | ITALIC bit set; `italicAngle` -12 |
+| Medium Italic 500 | 2 | 129 | ITALIC bit set; `italicAngle` -12 |
 | Bold 700 | 1 | 160 | Bold bit set |
+| Bold Italic 700 | 3 | 161 | Bold + ITALIC bits set |
+| Bold Italic 700 | 3 | 161 | Bold + ITALIC bits set; `italicAngle` -12 |
 
 ## OpenType feature: calt
 
@@ -83,3 +94,13 @@ Blocks with zero coverage: Hebrew, Arabic, Hangul Syllables, Yi Syllables, Thaan
 ## Grid verification
 
 `specimens/specimen-weight-compare.png` includes a character-grid check: three identical strings are set in Regular 400, Medium 500, and Bold 700 with one vertical rule per half-width cell (0.6 em at 12 px). Because the font has only 600 and 1200 unit advances and `calt` substitutions keep the same advance, all three lines start and end on the same cell boundaries. Each weight is labelled with its file name, `usWeightClass`, PostScript name, `macStyle`, and `fsSelection`.
+
+## Italic implementation
+
+The three italic files (`NianMono-Italic.ttf`, `NianMono-MediumItalic.ttf`, `NianMono-BoldItalic.ttf`) set `post.italicAngle` to -12, `hhea.caretSlopeRise` to 1000, and `hhea.caretSlopeRun` to 213. Their `macStyle` ITALIC bit and `fsSelection` ITALIC bit are set, so `fc-scan` reports them as italic faces of the same family.
+
+The slope is applied to the outlines, not synthesized by a renderer: CJK ideographs, CJK punctuation, full-width quotation marks, and all 21 ligature glyphs are sheared together. In every file, `hmtx` lsb equals `glyf` xMin for all 30,633 non-empty glyphs, so the italic side bearings are recomputed from the sheared outlines.
+
+Advances are unchanged: for all 30,912 mapped codepoints the six files agree on the advance width (0, 600, or 1200). `calt` substitutions keep the same total advance because the spacer glyphs carry a 600-unit advance. The grid verification in `specimen-family6.png` shows italic lines starting and ending on the same cell boundaries as their upright counterparts.
+
+The italic binaries are about 1.3 MB larger than the upright ones because sheared coordinates no longer compress as well into TrueType short coordinates; this is expected and does not affect rendering or metrics.
