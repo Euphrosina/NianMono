@@ -93,7 +93,7 @@ NianMono 是一套开源等宽字体，面向代码、终端输出、表格与�
 | --- | --- | --- |
 | `NianMono-1.000-fonts.zip`（54 MB） | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-fonts.zip) | 六个原始 TTF、`LICENSE`、中英 README / CHANGELOG / CONTRIBUTING、`INSTALL.md`、`安装说明.txt` |
 | `NianMono-1.000-italics.zip`（29 MB） | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-italics.zip) | 仅三款斜体 TTF，附 `INSTALL.md`、`安装说明.txt`、`docs/ITALICS.md`、`LICENSE` 与斜体样张 |
-| `NianMono-1.000-specimens.zip`（4.8 MB） | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-specimens.zip) | 八张预览图、七个渲染脚本、技术与覆盖报告、`data/nianmono.json` |
+| `NianMono-1.000-specimens.zip`（6.3 MB） | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-specimens.zip) | 八张预览图、七个渲染脚本、技术与覆盖报告、`data/nianmono.json` |
 | `SHA256SUMS.txt` | [下载](https://github.com/Euphrosina/NianMono/releases/download/v1.000/SHA256SUMS.txt) | 两个压缩包的校验和 |
 
 macOS / Linux 校验：

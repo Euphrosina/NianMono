@@ -93,7 +93,7 @@ The font package is attached to the [v1.000 release](https://github.com/Euphrosi
 | --- | --- | --- |
 | `NianMono-1.000-fonts.zip` (54 MB) | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-fonts.zip) | Six original TTF files, `LICENSE`, bilingual README, CHANGELOG and CONTRIBUTING files, `INSTALL.md`, `安装说明.txt` |
 | `NianMono-1.000-italics.zip` (29 MB) | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-italics.zip) | Three italic TTF files only, plus `INSTALL.md`, `安装说明.txt`, `docs/ITALICS.md`, `LICENSE`, and the italic specimen |
-| `NianMono-1.000-specimens.zip` (4.8 MB) | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-specimens.zip) | Eight preview images, seven render scripts, technical and coverage reports, `data/nianmono.json` |
+| `NianMono-1.000-specimens.zip` (6.3 MB) | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/NianMono-1.000-specimens.zip) | Eight preview images, seven render scripts, technical and coverage reports, `data/nianmono.json` |
 | `SHA256SUMS.txt` | [Download](https://github.com/Euphrosina/NianMono/releases/download/v1.000/SHA256SUMS.txt) | Checksums for both archives |
 
 Verify a download on macOS or Linux:
